@@ -1,0 +1,21 @@
+name: verify
+
+on:
+  push:
+    branches: [ main, 'feature/**' ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      # 测试用 H2 内存库，CI 上无需启动 MySQL 服务
+      - name: Build and run tests
+        run: mvn -B -ntp clean verify

@@ -1,0 +1,62 @@
+### Week-03 接口请求集合
+### 用法：IDEA 打开本文件，每条请求左边点绿色 ▶
+### 注意：服务地址默认 localhost:8080，端口改过就全局替换
+
+@baseUrl = http://localhost:8080
+
+### 0. 健康检查
+GET {{baseUrl}}/api/health
+
+### 1. 新增项目
+POST {{baseUrl}}/api/projects
+Content-Type: application/json
+
+{"name":"项目A","description":"数据库版项目"}
+
+### 2. 项目列表
+GET {{baseUrl}}/api/projects
+
+### 3. 项目详情（把 1 换成实际 id）
+GET {{baseUrl}}/api/projects/1
+
+### 4. 修改项目
+PUT {{baseUrl}}/api/projects/1
+Content-Type: application/json
+
+{"name":"项目A-改","description":"更新后的描述"}
+
+### 5. 新增任务（projectId 换成实际存在的项目 id）
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{"projectId":1,"title":"写周报","description":"周五前完成"}
+
+### 6. 任务列表
+GET {{baseUrl}}/api/tasks
+
+### 7. 分页查询：第 1 页，每页 2 条
+GET {{baseUrl}}/api/tasks/page?pageNo=1&pageSize=2
+
+### 8. 条件查询：标题含「写」+ 只看未完成
+GET {{baseUrl}}/api/tasks/page?pageNo=1&pageSize=10&title=写&completed=false
+
+### 9. 创建项目并添加首个任务（事务接口）
+POST {{baseUrl}}/api/projects/with-first-task
+Content-Type: application/json
+
+{"projectName":"事务项目","projectDescription":"一次创建两件事","taskTitle":"首个任务"}
+
+### 10. 查看某项目下的任务
+GET {{baseUrl}}/api/projects/1/tasks
+
+### 11. 修改任务（把 1 换成实际任务 id；本接口需传全字段）
+PUT {{baseUrl}}/api/tasks/1
+Content-Type: application/json
+
+{"projectId":1,"title":"写周报-改","description":"已更新","completed":true}
+
+### 12. 删除任务
+DELETE {{baseUrl}}/api/tasks/1
+
+### 13. 删除项目（级联删除其下任务）
+DELETE {{baseUrl}}/api/projects/1
